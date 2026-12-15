@@ -423,7 +423,7 @@ render();
       later(()=>{
         const y=document.createElement('div');
         y.textContent='YOU DIED!';
-        y.style.cssText='position:absolute;left:0;right:0;top:45%;text-align:center;font-family:"Courier New",monospace;font-size:44px;font-weight:900;letter-spacing:3px;color:#fff;text-shadow:3px 3px 0 #3a0000,0 0 14px rgba(255,0,0,.8);opacity:0;transform:scale(1.25);transition:opacity 1.2s,transform 1.2s;z-index:5';
+        y.style.cssText='position:absolute;left:0;right:0;top:45%;text-align:center;font-family:"Courier New",monospace;font-size:44px;font-weight:900;letter-spacing:3px;padding-left:3px;color:#fff;text-shadow:3px 3px 0 #3a0000,0 0 14px rgba(255,0,0,.8);opacity:0;transform:scale(1.25);transition:opacity 1.2s,transform 1.2s;z-index:5';
         ov.appendChild(y);
         setTimeout(()=>{y.style.opacity=1;y.style.transform='scale(1)'},30);
       },5700);
