@@ -419,6 +419,14 @@ render();
         setTimeout(()=>{a.style.opacity=1;a.style.transform='translateY(0)'},30);
       },5700);
       // 사과 떨어지고 4초 뒤 폰 꺼지고 잠금화면으로
+            // YOU DIED! 문구 (사과 떨어질 때 같이 나타남)
+      later(()=>{
+        const y=document.createElement('div');
+        y.textContent='YOU DIED!';
+        y.style.cssText='position:absolute;left:0;right:0;top:15%;text-align:center;font-family:"Courier New",monospace;font-size:44px;font-weight:900;letter-spacing:3px;color:#fff;text-shadow:3px 3px 0 #3a0000,0 0 14px rgba(255,0,0,.8);opacity:0;transform:scale(1.25);transition:opacity 1.2s,transform 1.2s;z-index:5';
+        ov.appendChild(y);
+        setTimeout(()=>{y.style.opacity=1;y.style.transform='scale(1)'},30);
+      },5700);
       later(()=>{sideBtn()},10400);
     },17300);
       play();
