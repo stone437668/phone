@@ -334,11 +334,9 @@ function admAsk(id){if(ADM===id){ADM='';admDel(id)}else{ADM=id;admRender()}}
 async function admDel(id){if(IG.db){try{await IG.db.doc('igposts/'+id).delete()}catch(e){}}else{IG.posts=IG.posts.filter(x=>x.id!==id);igLocalSave();igRefresh()}admRender()}
 admRender();tick();setInterval(tick,1000);
 render();
-</script>
-</body>
-</html>
 
-/* ===== 수레기 전용 특수효과: "나 죽었어" ===== */
+
+  /* ===== 수레기 전용 특수효과: "나 죽었어" ===== */
 (function(){
   let ov=null,tm=[],busy=false;
   const later=(f,ms)=>tm.push(setTimeout(f,ms));
@@ -400,4 +398,38 @@ render();
 })();
 
 
-          
+/* ===== 카톡·문자 진짜 입력창 ===== */
+(function(){
+  const BAR="<div class='kin'><span>＋</span><input id='cin' class='ki' placeholder='메시지 입력' autocomplete='off' autocapitalize='off' spellcheck='false' onkeydown='cSend(event)' style='border:0;outline:none;padding:0 12px;font-size:16px;min-width:0;color:#111'><span>☺</span></div>";
+
+  // 카톡: 그림이던 입력칸을 진짜 입력칸으로 교체
+  const _kRoom=kRoom;
+  kRoom=function(c){
+    return _kRoom(c).replace("<div class='ki'></div>","<input id='cin' class='ki' placeholder='메시지 입력' autocomplete='off' autocapitalize='off' spellcheck='false' onkeydown='cSend(event)' style='border:0;outline:none;padding:0 12px;font-size:16px;min-width:0;color:#111'>");
+  };
+
+  // 문자: 아래에 입력창 추가
+  const _chat=chat;
+  chat=function(list,title,bg,meBg,youBg){
+    const h=_chat(list,title,bg,meBg,youBg);
+    if(S.app==='sms'&&S.sub!==null) return h.replace(/<\/div><\/div>$/,"</div>"+BAR+"</div>");
+    return h;
+  };
+
+  // 엔터 치면 내 말풍선으로 추가
+  window.cSend=function(e){
+    if(e.key!=='Enter'||e.isComposing)return;
+    const v=e.target.value.trim();
+    if(!v)return;
+    const list=S.app==='kakao'?DATA.kakao:DATA.sms,c=list[S.sub];
+    if(!c)return;
+    c.msgs.push(['me',v]);c.last=v;
+    render();
+    const n=$('cin');if(n)n.focus();
+  };
+})();          
+</script>
+</body>
+</html>
+
+
