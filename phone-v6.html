@@ -337,3 +337,67 @@ render();
 </script>
 </body>
 </html>
+
+/* ===== 수레기 전용 특수효과: "나 죽었어" ===== */
+(function(){
+  let ov=null,tm=[],busy=false;
+  const later=(f,ms)=>tm.push(setTimeout(f,ms));
+  function clearFx(){
+    tm.forEach(t=>{clearTimeout(t);clearInterval(t)});tm=[];
+    if(ov){ov.remove();ov=null}
+    busy=false;
+  }
+  function line(txt,color,size,mt){
+    const d=document.createElement('div');
+    d.textContent=txt;
+    d.style.cssText='opacity:0;transition:opacity 1s;color:'+color+';font-size:'+size+'px;margin-top:'+mt+'px;line-height:1.4';
+    ov.appendChild(d);
+    setTimeout(()=>{d.style.opacity=1},30);
+    return d;
+  }
+  function play(){
+    busy=true;
+    if(document.activeElement)document.activeElement.blur();
+    ov=document.createElement('div');
+    ov.style.cssText='position:absolute;inset:0;z-index:99999;background:#000;opacity:0;transition:opacity .8s;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:hidden;font-weight:700';
+    $('screen').appendChild(ov);
+    later(()=>{ov.style.opacity=1},50);
+    // 1) 흰 글씨
+    later(()=>{line('어? 근데,','#fff',24,0)},1500);
+    // 2) 빨간 글씨
+    later(()=>{line('죽었는데 어떻게 폰을 보지?','#e00000',20,16)},3500);
+    // 3) 글씨 전부 사라짐
+    later(()=>{[...ov.children].forEach(c=>{c.style.opacity=0})},7000);
+    later(()=>{ov.innerHTML=''},8200);
+    // 4) 빨간 "너 누구야?" 도배
+    later(()=>{
+      ov.style.justifyContent='flex-start';
+      ov.style.alignItems='flex-start';
+      ov.style.padding='52px 10px 10px';
+      const box=document.createElement('div');
+      box.style.cssText='color:#e00000;font-size:17px;line-height:1.2;text-align:left;word-break:keep-all;font-weight:800';
+      ov.appendChild(box);
+      let n=0;
+      const t=setInterval(()=>{
+        for(let i=0;i<3;i++)box.textContent+='너 누구야? ';
+        if(++n>150)clearInterval(t);
+      },40);
+      tm.push(t);
+    },9200);
+  }
+  // 수레기 폰에서만, 글자 입력칸에 "나 죽었어"가 들어가면 발동
+  document.addEventListener('input',e=>{
+    if(S.owner!=='수레기'||busy)return;
+    const el=e.target,v=el&&el.value;
+    if(typeof v==='string'&&v.replace(/\s/g,'').includes('나죽었어')){
+      el.value='';
+      play();
+    }
+  },true);
+  // 전원 버튼이나 "잠금화면으로 돌아가기"를 누르면 효과 해제
+  const _lock=lockNow;
+  lockNow=function(){clearFx();_lock()};
+})();
+
+
+          
