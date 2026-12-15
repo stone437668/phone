@@ -460,6 +460,30 @@ render();
     const n=$('cin');if(n)n.focus();
   };
 })();          
+/* ===== 전원 끄면 카톡·문자 기록 초기화 (인스타는 유지) ===== */
+(function(){
+  // 맨 처음 상태의 대화 원본을 복사해서 보관
+  const ORIG=JSON.stringify(OWN);
+  const BASE_KAKAO=JSON.stringify(DATA.kakao);
+  const BASE_SMS=JSON.stringify(DATA.sms);
+
+  function wipeChats(){
+    const fresh=JSON.parse(ORIG);
+    Object.keys(OWN).forEach(k=>{
+      OWN[k].kakao=fresh[k].kakao;
+      OWN[k].sms=fresh[k].sms;
+    });
+    DATA.kakao=JSON.parse(BASE_KAKAO);
+    DATA.sms=JSON.parse(BASE_SMS);
+  }
+
+  // 전원 버튼·"잠금화면으로 돌아가기"·특수효과 끝 자동 잠금, 전부 lockNow를 거치므로 여기서 한 번에 처리
+  const _lock2=lockNow;
+  lockNow=function(){
+    _lock2();
+    wipeChats();
+  };
+})();
 </script>
 </body>
 </html>
