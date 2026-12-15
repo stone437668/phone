@@ -23,8 +23,8 @@ button{font:inherit;cursor:pointer}
 .status .r{display:flex;gap:5px;align-items:center;font-size:11px}
 .bat{width:22px;height:11px;border:1.3px solid currentColor;border-radius:3.5px;padding:1px;opacity:.85}.bat i{display:block;height:100%;width:70%;background:currentColor;border-radius:1.5px}
 #view{position:absolute;inset:0;padding-top:48px}
-.hbar{position:absolute;bottom:0;left:0;right:0;height:22px;z-index:9;cursor:pointer}
-.hbar::after{content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:110px;height:4px;border-radius:2px;background:currentColor;opacity:.8}
+.hbar{position:absolute;bottom:0;left:0;right:0;height:40px;z-index:9;cursor:pointer}
+.hbar::after{content:"";position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:110px;height:4px;border-radius:2px;background:currentColor;opacity:.8}
 /* 잠금 */
 .lock{height:100%;display:flex;flex-direction:column;align-items:center;padding-top:14px;cursor:pointer}
 .lock .d{font-size:15px;opacity:.85;margin-top:6px}.lock .c{font-size:76px;font-weight:600;letter-spacing:-2px;line-height:1.05}
@@ -75,7 +75,7 @@ button{font:inherit;cursor:pointer}
 .phone{position:relative}.screen{transition:filter .25s}.screen.off{filter:brightness(0)}
 .pwr{position:absolute;right:-5px;top:24%;width:6px;height:14%;min-height:60px;border:0;padding:0;border-radius:0 3px 3px 0;background:#555;cursor:pointer}.pwr::after{content:'';position:absolute;inset:-6px -10px -6px -4px}.pwr:active{transform:translateX(-2px)}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body.solo{justify-content:center;padding:12px;height:100vh;height:100svh}html:has(body.solo),body.solo{overflow:hidden;overscroll-behavior:none}body.solo .panel{display:none}
+body.solo{justify-content:flex-start;padding:8px 12px 0;height:var(--vh,100vh)}html:has(body.solo),body.solo{overflow:hidden;overscroll-behavior:none}html:has(body.solo){padding:0}body.solo .panel{display:none}
 /* 메모 / 통화 */
 .nt{padding:12px 14px;border-bottom:1px solid #f0f0f3;cursor:pointer}.nt b{font-size:14.5px}.nt div{font-size:12px;color:#888;margin-top:2px}
 .note{padding:14px 16px;font-size:14.5px;line-height:1.65;white-space:pre-line}.note h3{margin:0 0 8px;font-size:19px}
@@ -100,7 +100,7 @@ body.solo{justify-content:center;padding:12px;height:100vh;height:100svh}html:ha
 </div><button class="pwr" onclick="sideBtn()" aria-label="전원 버튼"></button></div>
 
 <div class="panel">
-  <h2>설정</h2>
+  <h2>설정 · v6</h2>
   <div class="g">
     <label>사용 가능한 암호<input id="inList" readonly></label>
     <label>표시 시간 (비우면 현재 시각)<input id="inTime" placeholder="자동"></label>
@@ -111,7 +111,6 @@ body.solo{justify-content:center;padding:12px;height:100vh;height:100svh}html:ha
 </div>
 
 <script>
-/* ===== 여기를 고치면 폰 속 내용이 바뀝니다 ===== */
 const DATA={
   time:"3:26", date:"12월 11일 금요일", net:"5G",
   insta:{
@@ -143,8 +142,6 @@ const DATA={
     {title:"아이디어 메모",body:"앱 이름 후보 몇 개 생각해 보기.\n간단한 것, 부르기 쉬운 것, 기억에 남는 것."}
   ]
 };
-/* =========================================== */
-/* "암호":[배경화면, 글자색, 개성 앱 목록[이모지,이름,색]] — 배경은 그라데이션 또는 "center/cover url(이미지)" 형식 */
 const PROFILES={
 
 
@@ -156,16 +153,15 @@ const PROFILES={
   "류자차":["radial-gradient(circle at 78% 18%,rgba(255,255,255,.55) 11%,rgba(255,255,255,0) 12%),radial-gradient(circle at 22% 70%,rgba(255,255,255,.35) 16%,rgba(255,255,255,0) 17%),radial-gradient(circle at 80% 85%,rgba(255,255,255,.3) 9%,rgba(255,255,255,0) 10%),radial-gradient(55% 40% at 85% 5%,rgba(255,250,225,.85) 0%,rgba(255,250,225,0) 70%),linear-gradient(170deg,#ffe3b3 0%,#ffc472 55%,#f5a04a 100%)","#4a2a00",[["🍵","티 타이머","#6bbf59"],["🍊","건강","#ff9500"],["🛒","장보기","#e6a117"],["🎬","영화","#d1495b"]]],
   "박양갱":["radial-gradient(130% 24% at 30% 104%,#a67c58 60%,rgba(0,0,0,0) 61%),radial-gradient(120% 20% at 85% 106%,#8f6746 60%,rgba(0,0,0,0) 61%),radial-gradient(60% 40% at 20% 8%,rgba(255,250,240,.85) 0%,rgba(255,250,240,0) 70%),linear-gradient(170deg,#f3e4cc 0%,#e0c29c 60%,#cba57c 100%)","#3a2212",[["🍰","레시피","#e07a8a"],["☕","카페 지도","#8a5a3b"],["📸","푸드 카메라","#c49a6c"],["🎵","음악","#8e6aa8"]]]
 };
-/* ===== 폰 주인별 기록 (크라임씬 설정집 기반). 로그인하면 DATA에 덮어씁니다 ===== */
 const NM={수레기:'수레기',전과자:'전과자',차석:'차석',박빠스:'박빠스',류자차:'류자차',박양갱:'박양갱'};
-const GRP=[['박양갱','다들 이번 주 실습 준비물 확인했지? 오븐 예약표는 올려뒀으니 시간 지켜서 써주세요'],['차석','네! 제가 임시부장으로서 정리해서 다시 공지할게요'],['수레기','임시부장ㅋㅋ 뭔 하루 아침이면 날아갈 권력 가지고 지랄이네'],['수레기','절대미각도 없는데 그만 나대ㅋ'],['차석','아 진짜 그건 좀...'],['박빠스','분위기 왜 이래요ㅠ 저 오늘 빠스 만들어왔는데 드실 분?'],['수레기','빠쓰? 그거 탕후루 아니냐?'],['박빠스','아니거든ㅠ 내 고향 디저트라고'],['류자차','저는 쇼콜라 템퍼링 성공했어요! 사진 올릴게요 🍫'],['전과자','오 류자차 잘했네. 근데 내 마들렌은 또 설익었다... 오븐 온도 누가 건드렸지?'],['수레기','손이 느린 걸 왜 오븐 탓함ㅋㅋ'],['박양갱','수레기야, 말이 지나치다. 전통과자는 우리 동아리의 뿌리야. 이번 추석 세트 시안도 같이 보자'],['수레기','전통과자 그거 틀니 끼는 할아방탱이나 먹는 간식 아님? 쯔'],['박양갱','전통은 하루아침에 생기는 게 아니야. 몇백 년 이어온 맛을 지키는 일이라고 생각해'],['수레기','추석 때 바짝 벌고 11개월은 노는 직업ㅋ'],['박양갱','11개월은 다음 추석을 준비하는 시간이야. 숙성도 손질도 쉬는 날이 없어']];
+const GRP=[['박양갱','다들 이번 주 실습 준비물 확인했지? 오븐 예약표는 올려뒀으니 시간 지켜서 써주세요'],['차석','네! 제가 임시부장으로서 정리해서 다시 공지할게요'],['수레기','임시부장ㅋㅋ 뭔 하루 아침이면 날아갈 권력 가지고 지랄이네'],['수레기','절대미각도 없는데 그만 나대ㅋ'],['차석','아 진짜 그건 좀...'],['박빠스','분위기 왜 이래요? 저 오늘 빠스 역대급을로 잘 만들었는데 이거 먹고 힘내죠!'],['수레기','아니 박빠스 왤케 탕후루에 집착함 ㅋ 맨날 빠스빠스 거리는거 지겹지도 않나 ㅋㅎㅋㅋ'],['박빠스','아 탕후루 아니라고 ㅠ'],['박양갱','수레기야 너 진짜 말하는 꼬라지 좀 고쳐'],['박양갱','전통 뜻은 아니?'],['수레기','전통이고 나발이고 그거 틀딱 할배들이나 먹는 간식인건 팩트잖아요;;;'],['수레기','요즘 한정선 먹는다고 전통과자 유행인건 아니니까 주제 파악 좀ㅠ'],['박양갱','전통은 하루아침에 생기는 게 아니야. 몇백 년 이어온 맛을 지키는 일이라고 생각해'],['수레기','추석 때 바짝 벌고 11개월은 노는 직업ㅋ'],['박양갱','11개월동안 뺑이 치는 건 모르는구나.'],['박양갱','하긴 너처럼 인생 헛사는 애가 그런걸 어떻게 알겠니ㅠ 그냥 그렇게 살아~']];
 const grp=(o,un)=>({name:'핏빛 파티시엘 동아리',av:'👥',last:GRP[GRP.length-1][1],time:'오후 2:41',unread:un,msgs:GRP.map(([s,t])=>s===NM[o]?['me',t]:['you',t,s])});
 const ch=(name,av,time,unread,msgs)=>({name,av,last:msgs[msgs.length-1][1],time,unread,msgs});
 const sm=(name,time,unread,msgs)=>({name,last:msgs[msgs.length-1][1],time,unread,msgs});
 const cl=(name,av,type,time)=>({name,av,type,time});
 const nt=(title,body)=>({title,body});
 const fl=m=>m.map(([w,t])=>[w==='me'?'you':'me',t]);
-const G1=[['me','오늘 저녁에 시간 돼?'],['you','차석이랑 실습 정리해야 해서...'],['me','지난번에 나랑 데이트하기로 했잖아'],['you','그런 약속 한 적 없는데'],['me','또 기억 안 난다고? 너 요즘 좀 이상한 거 알지? 내가 아니니까 얘기해주는 거야'],['you','...미안']];
+const G1=[['me','오늘 저녁에 시간 돼?'],['you','차석이랑 실습 정리해야 해서...'],['me','지난번에 나랑 데이트하기로 했잖아'],['you','그런 약속 한 적 없는데'],['me','또 기억 안 난다고? 너 요즘 좀 이상한 거 알지? 나니까 얘기해주는 거야'],['you','...미안'],['you','근데 내 마들렌은 또 설익었다... 오븐 온도 누가 건드렸지?'],['me','손이 느린 걸 왜 오븐 탓함ㅋㅋ'],];
 const G2=[['me','야 빠쓰 내 은쟁반 가져와'],['you','나 지금 설탕 녹이는 중인데'],['me','빨리 ㅋㅋ 안 가져오면 알지?'],['you','...알았어']];
 const G3=[['you','선배, 전과자 선배 그만 괴롭히세요.'],['me','ㅋㅋ 1학년이 겁도 없네. 너 전과자 좋아하지?'],['me','연애도 못하면서'],['you','...선배 때문이에요. 제가 이러는 거.']];
 const G4=[['me','선배 괜찮으세요? 오늘 표정이 안 좋아 보여서요'],['you','괜찮아, 별일 아냐'],['me','필요하면 말해주세요. 저는 선배 편이에요'],['you','고마워 류자차야']];
@@ -321,8 +317,16 @@ function tick(){const p=kst(),t=TOV||((+p.hour%12||12)+':'+p.minute),d=p.month+'
   const m=d.match(/(\d+)일 (.)요일/);if(m){set('calw',m[2]+'요일');set('cald',m[1])}}
 function sideBtn(){$('screen').classList.add('off');setTimeout(lockNow,260)}
 $("inTime").addEventListener("input",e=>{TOV=e.target.value.trim();tick()});
-function fit(){const b=document.body,s=b.classList.contains('solo'),cs=getComputedStyle(document.documentElement);let z=(b.clientWidth-(s?24:32))/330;if(s){const h=b.clientHeight-24-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0);z=Math.min(z,h/715)}else z=Math.min(z,1);document.documentElement.style.setProperty('--z',Math.max(.5,Math.min(z,1.6)))}
-function mode(){const h=location.hash;document.body.classList.toggle("solo",h==="#phone"||(h!=="#admin"&&matchMedia("(max-width:700px)").matches));fit()}mode();addEventListener("hashchange",mode);addEventListener("resize",mode);addEventListener("orientationchange",mode);
+let LH=0;
+function fit(){const b=document.body,s=b.classList.contains('solo'),cs=getComputedStyle(document.documentElement),ae=document.activeElement,typing=ae&&/INPUT|TEXTAREA/.test(ae.tagName);
+  if(!typing||!LH)LH=Math.min(window.innerHeight,(window.visualViewport&&window.visualViewport.height)||1e9);
+  document.documentElement.style.setProperty('--vh',LH+'px');
+  let z=(b.clientWidth-(s?24:32))/330;
+  if(s){const h=LH-40-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0);z=Math.min(z,h/715)}else z=Math.min(z,1);
+  const q=parseFloat(new URLSearchParams(location.search).get('s'));if(q>0)z=q;
+  document.documentElement.style.setProperty('--z',Math.max(.4,Math.min(z,1.6)))}
+addEventListener('focusout',()=>setTimeout(fit,300));
+function mode(){document.body.classList.toggle("solo",location.hash!=="#admin");fit()}mode();addEventListener("hashchange",mode);addEventListener("resize",mode);addEventListener("orientationchange",mode);
 let ADM='';
 function igAsk(id){IG.post=id;IG.view='post';IG.del=true;render()}
 function admRender(){const e=$('adm');if(!e)return;e.innerHTML=IG.posts.length?IG.posts.map(p=>`<div style='display:flex;gap:8px;align-items:center;font-size:12px'><span style='flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap'><b>${esc(p.acc)}</b> · ${esc(p.cap||'(사진만)')} <span style='color:var(--muted)'>(${esc(p.by||'')})</span></span><button onclick='admAsk("${p.id}")'>${ADM===p.id?'정말 삭제':'삭제'}</button></div>`).join(''):`<p>올라온 게시물이 없어요.</p>`}
@@ -330,6 +334,157 @@ function admAsk(id){if(ADM===id){ADM='';admDel(id)}else{ADM=id;admRender()}}
 async function admDel(id){if(IG.db){try{await IG.db.doc('igposts/'+id).delete()}catch(e){}}else{IG.posts=IG.posts.filter(x=>x.id!==id);igLocalSave();igRefresh()}admRender()}
 admRender();tick();setInterval(tick,1000);
 render();
+
+
+  /* ===== 수레기 전용 특수효과: "나 죽었어" ===== */
+(function(){
+  let ov=null,tm=[],busy=false;
+  const later=(f,ms)=>tm.push(setTimeout(f,ms));
+  function clearFx(){
+    tm.forEach(t=>{clearTimeout(t);clearInterval(t)});tm=[];
+    if(ov){ov.remove();ov=null}
+    busy=false;
+  }
+  function line(txt,color,size,mt){
+    const d=document.createElement('div');
+    d.textContent=txt;
+    d.style.cssText='opacity:0;transition:opacity 1s;color:'+color+';font-size:'+size+'px;margin-top:'+mt+'px;line-height:1.4';
+    ov.appendChild(d);
+    setTimeout(()=>{d.style.opacity=1},30);
+    return d;
+  }
+  function play(){
+    busy=true;
+    if(document.activeElement)document.activeElement.blur();
+    ov=document.createElement('div');
+    ov.style.cssText='position:absolute;inset:0;z-index:99999;background:#000;opacity:0;transition:opacity .8s;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:hidden;font-weight:700';
+    $('screen').appendChild(ov);
+    later(()=>{ov.style.opacity=1},50);
+    // 1) 흰 글씨
+    later(()=>{line('어? 근데,','#fff',24,0)},1500);
+    // 2) 빨간 글씨
+    later(()=>{line('죽었는데 어떻게 폰을 보지?','#e00000',20,16)},3500);
+    // 3) 글씨 전부 사라짐
+    later(()=>{[...ov.children].forEach(c=>{c.style.opacity=0})},7000);
+    later(()=>{ov.innerHTML=''},8200);
+    // 4) 빨간 "너 누구야?" 도배
+    later(()=>{
+      ov.style.justifyContent='flex-start';
+      ov.style.alignItems='flex-start';
+      ov.style.padding='52px 10px 10px';
+      const box=document.createElement('div');
+      box.style.cssText='color:#e00000;font-size:17px;line-height:1.2;text-align:left;word-break:keep-all;font-weight:800';
+      ov.appendChild(box);
+      let n=0;
+      const t=setInterval(()=>{
+        for(let i=0;i<3;i++)box.textContent+='너 누구야? ';
+        if(++n>150)clearInterval(t);
+      },40);
+      tm.push(t);
+    },9200);
+  }
+  // 수레기 폰에서만, 글자 입력칸에 "나 죽었어"가 들어가면 발동
+  document.addEventListener('input',e=>{
+    if(S.owner!=='수레기'||busy)return;
+    const el=e.target,v=el&&el.value;
+    if(typeof v==='string'&&v.replace(/\s/g,'').includes('나죽었어')){
+      el.value='';
+    // 5) 도배 끝나고 2초 뒤: 화면 전체 빨개짐 → 흘러내림 → 피 웅덩이 + 사과 → 자동 잠금
+    later(()=>{
+      ov.innerHTML='';
+      ov.style.cssText+=';display:block;padding:0;background:#000';
+      const N=26,strips=[];
+      for(let i=0;i<N;i++){
+        const s=document.createElement('div');
+        s.style.cssText='position:absolute;top:0;bottom:auto;height:100%;background:linear-gradient(#b30000,#7a0000);border-radius:50% 50% 0 0/14px 14px 0 0;opacity:0;transition:opacity .7s;'
+          +'left:'+(i*100/N)+'%;width:calc('+(100/N)+'% + 1px)';
+        ov.appendChild(s);strips.push(s);
+      }
+      // 화면 전체가 빨개짐
+      later(()=>{strips.forEach(s=>{s.style.opacity=1})},50);
+      // 위에서부터 흘러내림 (줄마다 속도·높이가 달라서 핏물처럼 보임)
+      later(()=>{
+        strips.forEach(s=>{
+          const dur=(2+Math.random()*2.2).toFixed(2),dl=(Math.random()*1).toFixed(2),end=(80+Math.random()*8).toFixed(1);
+          s.style.transition='transform '+dur+'s cubic-bezier(.45,0,.9,.6) '+dl+'s';
+          s.style.transform='translateY('+end+'%)';
+        });
+      },900);
+      // 사과가 웅덩이 위로 떨어짐
+      later(()=>{
+        const a=document.createElement('div');
+        a.textContent='🍎';
+        a.style.cssText='position:absolute;left:50%;bottom:11%;margin-left:-26px;font-size:52px;line-height:1;opacity:0;transform:translateY(-420px);transition:transform .7s cubic-bezier(.5,0,1,.6),opacity .3s';
+        ov.appendChild(a);
+        setTimeout(()=>{a.style.opacity=1;a.style.transform='translateY(0)'},30);
+      },5700);
+      // 사과 떨어지고 4초 뒤 폰 꺼지고 잠금화면으로
+      later(()=>{sideBtn()},10400);
+    },17300);
+      play();
+    }
+  },true);
+  // 전원 버튼이나 "잠금화면으로 돌아가기"를 누르면 효과 해제
+  const _lock=lockNow;
+  lockNow=function(){clearFx();_lock()};
+})();
+
+
+/* ===== 카톡·문자 진짜 입력창 ===== */
+(function(){
+  const BAR="<div class='kin'><span>＋</span><input id='cin' class='ki' placeholder='메시지 입력' autocomplete='off' autocapitalize='off' spellcheck='false' onkeydown='cSend(event)' style='border:0;outline:none;padding:0 12px;font-size:16px;min-width:0;color:#111'><span>☺</span></div>";
+
+  // 카톡: 그림이던 입력칸을 진짜 입력칸으로 교체
+  const _kRoom=kRoom;
+  kRoom=function(c){
+    return _kRoom(c).replace("<div class='ki'></div>","<input id='cin' class='ki' placeholder='메시지 입력' autocomplete='off' autocapitalize='off' spellcheck='false' onkeydown='cSend(event)' style='border:0;outline:none;padding:0 12px;font-size:16px;min-width:0;color:#111'>");
+  };
+
+  // 문자: 아래에 입력창 추가
+  const _chat=chat;
+  chat=function(list,title,bg,meBg,youBg){
+    const h=_chat(list,title,bg,meBg,youBg);
+    if(S.app==='sms'&&S.sub!==null) return h.replace(/<\/div><\/div>$/,"</div>"+BAR+"</div>");
+    return h;
+  };
+
+  // 엔터 치면 내 말풍선으로 추가
+  window.cSend=function(e){
+    if(e.key!=='Enter'||e.isComposing)return;
+    const v=e.target.value.trim();
+    if(!v)return;
+    const list=S.app==='kakao'?DATA.kakao:DATA.sms,c=list[S.sub];
+    if(!c)return;
+    c.msgs.push(['me',v]);c.last=v;
+    render();
+    const n=$('cin');if(n)n.focus();
+  };
+})();          
+/* ===== 전원 끄면 카톡·문자 기록 초기화 (인스타는 유지) ===== */
+(function(){
+  // 맨 처음 상태의 대화 원본을 복사해서 보관
+  const ORIG=JSON.stringify(OWN);
+  const BASE_KAKAO=JSON.stringify(DATA.kakao);
+  const BASE_SMS=JSON.stringify(DATA.sms);
+
+  function wipeChats(){
+    const fresh=JSON.parse(ORIG);
+    Object.keys(OWN).forEach(k=>{
+      OWN[k].kakao=fresh[k].kakao;
+      OWN[k].sms=fresh[k].sms;
+    });
+    DATA.kakao=JSON.parse(BASE_KAKAO);
+    DATA.sms=JSON.parse(BASE_SMS);
+  }
+
+  // 전원 버튼·"잠금화면으로 돌아가기"·특수효과 끝 자동 잠금, 전부 lockNow를 거치므로 여기서 한 번에 처리
+  const _lock2=lockNow;
+  lockNow=function(){
+    _lock2();
+    wipeChats();
+  };
+})();
 </script>
 </body>
 </html>
+
